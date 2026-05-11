@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saas-billing-backend
+  labels:
+    app: saas-billing
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: saas-billing
+  template:
+    metadata:
+      labels:
+        app: saas-billing
+    spec:
+      containers:
+      - name: saas-billing-app
+        image: saas-billing-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: saas-billing-config
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
